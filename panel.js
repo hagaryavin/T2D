@@ -1048,7 +1048,12 @@ function swapWithData(line){
             line="";
     }
      if(line.includes("topicOfStory1")){
-        line=line.replace("topicOfStory1", selectedData.topicOfStory1);
+         if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("topicOfStory1", selectedData.topicOfStory1);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("topicOfStory1", fixTitleTags(selectedData.topicOfStory1));
+        }
         if(selectedData.topicOfStory1==="")
             line="";
     }
@@ -1068,7 +1073,12 @@ function swapWithData(line){
             line="";
     }
     if(line.includes("guestName1")){
-        line=line.replace("guestName1", selectedData.guestName1);
+        if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("guestName1", selectedData.guestName1);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("guestName1", ("#"+selectedData.guestName1.replace(/[^a-zA-Zא-ת0-9]/g, "")));
+        }
         if(selectedData.guestName1==="")
             line="";
     }
@@ -1123,7 +1133,12 @@ function swapWithData(line){
             line="";
     }
      if(line.includes("topicOfStory2")){
-        line=line.replace("topicOfStory2", selectedData.topicOfStory2);
+         if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("topicOfStory2", selectedData.topicOfStory2);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("topicOfStory2", fixTitleTags(selectedData.topicOfStory2));
+        }
         if(selectedData.topicOfStory2==="")
             line="";
     }
@@ -1143,7 +1158,12 @@ function swapWithData(line){
             line="";
     }
     if(line.includes("guestName2")){
-        line=line.replace("guestName2", selectedData.guestName2);
+        if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("guestName2", selectedData.guestName2);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("guestName2", ("#"+selectedData.guestName2.replace(/[^a-zA-Zא-ת0-9]/g, "")));
+        }
         if(selectedData.guestName2==="")
             line="";
     }
@@ -1198,7 +1218,12 @@ function swapWithData(line){
             line="";
     }
      if(line.includes("topicOfStory3")){
-        line=line.replace("topicOfStory3", selectedData.topicOfStory3);
+         if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("topicOfStory3", selectedData.topicOfStory3);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("topicOfStory3", fixTitleTags(selectedData.topicOfStory3));
+        }
         if(selectedData.topicOfStory3==="")
             line="";
     }
@@ -1218,7 +1243,12 @@ function swapWithData(line){
             line="";
     }
     if(line.includes("guestName3")){
-        line=line.replace("guestName3", selectedData.guestName3);
+        if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("guestName3", selectedData.guestName3);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("guestName3", ("#"+selectedData.guestName3.replace(/[^a-zA-Zא-ת0-9]/g, "")));
+        }
         if(selectedData.guestName3==="")
             line="";
     }
@@ -1361,6 +1391,16 @@ function fixTitle(type) {
     }
     finalTitle=swapData4titles(titles[finalType]);
     document.getElementById("title").innerHTML=finalTitle;
+}
+function fixTitleTags(str){
+    var splitTitle=str.split(" ");
+    var newTitle="";
+    var i=0;
+    while(i<splitTitle.length){
+        newTitle+=("#"+splitTitle[i].replace(/[^A-Za-z\u0590-\u05FF]/g, "")+" ");
+        i++;
+    }
+    return newTitle;
 }
 function fixFirstName(fullName){
     const splittedName = fullName.split(" ");
