@@ -1043,7 +1043,12 @@ function swapData4titles(line){
 }
 function swapWithData(line){
     if(line.includes("commonTitle")){
-        line=line.replace("commonTitle", document.getElementById("commonTitle").value);
+        if(!line.includes("תגיות")&&!line.includes("Tags")){
+            line=line.replace("commonTitle", document.getElementById("commonTitle").value);
+        }
+        if(line.includes("תגיות")||line.includes("Tags")){
+            line=line.replace("commonTitle", fixTitleTags(document.getElementById("commonTitle").value));
+        }
         if(document.getElementById("commonTitle").value==="")
             line="";
     }
@@ -1325,6 +1330,11 @@ function swapWithData(line){
     if(line.includes("chainCredit")){
         line=line.replace("chainCredit", currChain.credit);
         if(currChain.credit==="")
+            line="";
+    }
+    if(line.includes("chainCreator")){
+        line=line.replace("chainCreator", currChain.creator);
+        if(currChain.creator==="")
             line="";
     }
     if(line.includes("chainSpecialText")){
